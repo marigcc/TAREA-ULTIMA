@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grupo Scout Comas 83 — Sitio web</title>
+<style>
+  :root{
+    --sky:#A0D8F1; --blue:#383E92; --navy:#232A6E; --deep:#1B2452;
+    --yellow:#FEED01; --card:#E9F6FD; --white:#ffffff; --line:#2B3A86;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:#7FB8E4;
+    font-family:Arial,Helvetica,"Segoe UI",sans-serif;
+    color:var(--deep);
+  }
+  .wrap{max-width:560px;margin:0 auto;background:var(--sky);min-height:100vh;box-shadow:0 0 34px rgba(15,25,80,.35);}
+  img{display:block;max-width:100%;}
+  a{text-decoration:none;}
+
+  /* ===== Header ===== */
+  header{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:4px solid var(--yellow);}
+  .brand{display:flex;align-items:center;gap:10px;padding:10px 14px 6px;}
+  .badge{width:52px;height:52px;border-radius:50%;background:var(--blue);border:3px solid var(--yellow);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--yellow);font-weight:900;line-height:1;flex:0 0 auto;}
+  .badge b{font-size:20px;letter-spacing:1px;}
+  .badge span{font-size:8px;letter-spacing:2px;color:#fff;}
+  .brand-txt b{display:block;color:var(--yellow);font-size:16px;text-transform:uppercase;letter-spacing:1px;text-shadow:1px 1px 0 #000;}
+  .brand-txt small{color:#dfe8ff;font-size:10px;text-transform:uppercase;letter-spacing:1px;}
+  nav{display:flex;flex-wrap:wrap;gap:4px;padding:6px 10px 10px;}
+  .navlink{color:var(--yellow);font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;padding:5px 9px;border-radius:14px;}
+  .navlink.active{background:var(--yellow);color:var(--navy);}
+
+  /* ===== Sections / bands ===== */
+  .view{display:none;}
+  .view.active{display:block;}
+  .band{padding:22px 18px;}
+  .band-blue{background:var(--blue);}
+  .band-sky{background:var(--sky);}
+  .h-yellow{color:var(--yellow);font-weight:900;text-transform:uppercase;text-align:center;letter-spacing:1px;font-size:22px;margin:0 0 16px;text-shadow:2px 2px 0 var(--deep);}
+  .h-dark{color:var(--deep);font-weight:900;text-transform:uppercase;text-align:center;letter-spacing:1px;font-size:22px;margin:0 0 16px;}
+  p{line-height:1.5;font-size:14px;}
+
+  /* ===== Home hero ===== */
+  .hero{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center;padding:20px 16px;}
+  .hero img{border:3px solid #fff;border-radius:8px;box-shadow:3px 3px 0 var(--deep);width:100%;height:150px;object-fit:cover;}
+  .hero h1{color:var(--yellow);font-size:20px;text-transform:uppercase;line-height:1.15;margin:0 0 10px;text-shadow:2px 2px 0 var(--deep);}
+  .hero h1 small{display:block;font-size:13px;color:var(--deep);text-shadow:none;}
+  .hero p{font-size:12px;margin:0 0 12px;}
+  .unete-head{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center;}
+  .unete-head .h-yellow{text-align:left;margin:0 0 8px;}
+  .unete-head p{color:#fff;font-size:12px;margin:0;}
+  .unete-head img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;cursor:zoom-in;border:3px solid #fff;border-radius:8px;box-shadow:3px 3px 0 var(--deep);}
+  .btn-y{display:inline-block;background:var(--yellow);color:var(--deep);font-weight:900;text-transform:uppercase;font-size:13px;padding:10px 16px;border:2px solid var(--deep);border-radius:6px;box-shadow:3px 3px 0 var(--deep);cursor:pointer;}
+  .btn-y:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--deep);}
+  .btn-w{display:inline-block;background:#fff;color:var(--blue);font-weight:900;text-transform:uppercase;font-size:12px;padding:9px 14px;border:2px solid var(--deep);border-radius:6px;}
+
+  /* ===== Video card ===== */
+  .video-card{position:relative;border-radius:10px;overflow:hidden;border:3px solid #fff;box-shadow:4px 4px 0 var(--deep);max-width:480px;margin:0 auto;}
+  .video-card img{width:100%;height:170px;object-fit:cover;object-position:center 58%;}
+  .video-card iframe{height:auto;aspect-ratio:16/9;background:#000;}
+  .play{position:absolute;inset:0;margin:auto;width:60px;height:60px;border-radius:50%;background:rgba(254,237,1,.92);border:3px solid var(--deep);display:flex;align-items:center;justify-content:center;cursor:pointer;}
+  .play::after{content:"";border-left:18px solid var(--deep);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px;}
+  .video-cap{color:#dfe8ff;font-size:12px;text-align:center;margin-top:10px;}
+
+  /* ===== About split ===== */
+  .split{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;}
+  .avatar{width:110px;height:110px;border-radius:50%;background:#fff;border:3px solid var(--blue);display:flex;align-items:center;justify-content:center;}
+  .avatar svg{width:66px;height:66px;}
+
+  /* ===== Rama thumb row ===== */
+  .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+  .thumbs figure{margin:0;}
+  .thumbs img{width:100%;height:78px;object-fit:cover;border:2px solid #fff;border-radius:6px;}
+  .thumbs figcaption{font-size:9px;font-weight:700;text-align:center;margin-top:3px;color:var(--deep);text-transform:uppercase;}
+
+  /* ===== Cards grid ===== */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .grid3{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .card{background:var(--card);border:2px solid var(--blue);border-radius:10px;overflow:hidden;}
+  .card img{width:100%;height:120px;object-fit:cover;}
+  .card .body{padding:10px 12px;}
+  .card h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;color:var(--blue);}
+  .card p{margin:0;font-size:12px;}
+
+  .info-card{background:#fff;border:2px solid var(--blue);border-radius:10px;padding:12px;}
+  .info-card h3{margin:0 0 8px;color:var(--blue);text-transform:uppercase;font-size:14px;}
+  .info-card ul{margin:0;padding-left:18px;font-size:12px;line-height:1.7;}
+
+  /* ===== Galería ===== */
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .gallery figure{margin:0;position:relative;cursor:zoom-in;}
+  .gallery img{width:100%;height:130px;object-fit:cover;border:2px solid #fff;border-radius:8px;}
+  .gallery figcaption{position:absolute;left:4px;bottom:4px;background:rgba(35,42,110,.82);color:#fff;font-size:10px;padding:3px 7px;border-radius:10px;}
+
+  /* ===== Forms ===== */
+  form .row{margin-bottom:12px;}
+  form label{display:block;color:var(--yellow);font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;}
+  form input,form select,form textarea{width:100%;padding:10px 12px;border:2px solid var(--blue);border-radius:8px;background:#fff;font-size:13px;font-family:inherit;color:var(--deep);}
+  form textarea{min-height:80px;resize:vertical;}
+  .form-note{color:#dfe8ff;font-size:12px;}
+  .ok-msg{display:none;background:#e6ffd8;border:2px solid #3f9d34;color:#1e5e18;font-weight:700;font-size:13px;padding:12px;border-radius:8px;margin-top:12px;}
+  .steps{counter-reset:paso;}
+  .step{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;margin-bottom:12px;}
+  .step b.num{width:38px;height:38px;border-radius:50%;background:var(--yellow);color:var(--deep);border:2px solid var(--deep);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;}
+  .step h4{margin:0 0 4px;font-size:13px;text-transform:uppercase;color:var(--blue);}
+  .step p{margin:0;font-size:12px;}
+
+  /* ===== Contact data ===== */
+  .data-list{display:grid;gap:10px;}
+  .data-item{background:var(--card);border:2px solid var(--blue);border-radius:10px;padding:11px 13px;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;}
+  .data-item .ic{font-size:20px;text-align:center;}
+  .data-item b{display:block;font-size:12px;text-transform:uppercase;color:var(--blue);}
+  .data-item span{font-size:13px;}
+
+  /* ===== Map ===== */
+  .mapbox{border:3px solid #fff;border-radius:10px;overflow:hidden;box-shadow:3px 3px 0 var(--deep);background:#cfe9b8;}
+  .mapbox svg{display:block;width:100%;height:220px;}
+  .map-frame{position:relative;border:3px solid #fff;border-radius:10px;overflow:hidden;background:#cfe9b8;box-shadow:3px 3px 0 var(--deep);}
+  .map-fallback{height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#cfe9b8;color:#2c5e22;text-align:center;padding:20px;}
+  .map-fallback b{font-size:16px;text-transform:uppercase;}
+  .map-fallback span{font-size:12px;}
+  iframe{width:100%;height:230px;border:0;display:block;position:relative;z-index:2;background:#cfe9b8;}
+  .ref-list{background:var(--card);border:2px solid var(--blue);border-radius:10px;padding:12px 14px;font-size:13px;}
+  .ref-list li{margin-bottom:6px;}
+
+  /* ===== Footer ===== */
+  footer{background:var(--navy);padding:26px 16px 30px;text-align:center;border-top:4px solid var(--yellow);}
+  footer .f-brand{color:var(--yellow);font-weight:900;font-size:20px;letter-spacing:2px;text-shadow:2px 2px 0 #000;}
+  footer small{display:block;color:#cdd7ff;font-size:11px;margin-top:8px;line-height:1.6;}
+
+  /* ===== Modal ===== */
+  .modal{position:fixed;inset:0;background:rgba(15,20,60,.82);display:none;align-items:center;justify-content:center;z-index:100;padding:18px;}
+  .modal.open{display:flex;}
+  .modal .box{background:#fff;border-radius:12px;max-width:440px;width:100%;padding:14px;}
+  .modal img{width:100%;max-height:320px;object-fit:contain;border-radius:8px;background:#000;}
+  .modal .cap{font-size:13px;color:var(--deep);margin-top:10px;font-weight:700;}
+  .modal .close{margin-top:10px;width:100%;}
+
+  .cta{text-align:center;padding:26px 18px;}
+  .cta h2{color:var(--yellow);text-transform:uppercase;font-size:20px;margin:0 0 14px;text-shadow:2px 2px 0 var(--deep);}
+  .section-gap{padding:18px;}
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+  .chip{background:#fff;border:2px solid var(--blue);color:var(--blue);font-weight:700;font-size:11px;border-radius:14px;padding:5px 11px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <div class="badge"><b>83</b><span>COMAS</span></div>
+      <div class="brand-txt">
+        <b>Grupo Scout Comas 83</b>
+        <small>Comas · Lima Norte · Perú</small>
+      </div>
+    </div>
+    <nav>
+      <a class="navlink" data-view="inicio" href="#inicio">Inicio</a>
+      <a class="navlink" data-view="nosotros" href="#nosotros">Nosotros</a>
+      <a class="navlink" data-view="actividades" href="#actividades">Actividades</a>
+      <a class="navlink" data-view="ramas" href="#ramas">Ramas</a>
+      <a class="navlink" data-view="galeria" href="#galeria">Galería</a>
+      <a class="navlink" data-view="unete" href="#unete">Únete</a>
+      <a class="navlink" data-view="contacto" href="#contacto">Contacto</a>
+      <a class="navlink" data-view="ubicanos" href="#ubicanos">Mapa</a>
+    </nav>
+  </header>
+
+  <!-- ============ 1 · INICIO ============ -->
+  <section class="view" id="view-inicio">
+    <div class="hero">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DP9WbzCMNowVSXx3N1IlUhXlg9f" alt="Grupo Scout Comas 83 en campaña">
+      <div>
+        <h1>¡Únete a la aventura!<small>Grupo Scout Comas 83</small></h1>
+        <p>Niños, niñas y jóvenes de Comas aprenden acampando, sirviendo a la comunidad y haciendo amigos para toda la vida.</p>
+        <a class="btn-y" href="#unete">¡Inscríbete ya!</a>
+      </div>
+    </div>
+
+    <div class="band band-blue">
+      <h2 class="h-yellow">Quiénes somos</h2>
+      <div class="video-card">
+        <iframe src="https://www.youtube.com/embed/56DmaJSf3pc?si=nr0d3yXrX9YuNgiO" title="Video del Grupo Scout Comas 83" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <p class="video-cap">Así vivimos nuestras reuniones en Comas 83: juego, trabajo en equipo y mucha alegría.</p>
+    </div>
+
+    <div class="band band-sky">
+      <div class="split">
+        <div class="avatar">
+          <svg viewBox="0 0 24 24" fill="#383E92"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 20c.8-4.4 4.6-6.5 8.5-6.5s7.7 2.1 8.5 6.5z"/></svg>
+        </div>
+        <p>Somos un <b>grupo Scout voluntario del distrito de Comas</b>. Nuestra promesa es hacer lo mejor de nosotros, ayudar al prójimo en toda ocasión y vivir la Ley Scout: honestidad, respeto, servicio y hermandad.</p>
+      </div>
+    </div>
+
+    <div class="band band-sky">
+      <h2 class="h-dark">Ramas por edad</h2>
+      <div class="thumbs">
+        <figure><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WTJnbbQIRoNKtax2n9vlfkX4g1c" alt="Castores"><figcaption>Castores</figcaption></figure>
+        <figure><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GjfmbIVBBooL8UxmVX5lS8Ehgnd" alt="Lobatos"><figcaption>Lobatos</figcaption></figure>
+        <figure><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YJmRbT2dAoCMBwxBuC9lJYFCgxb" alt="Scouts"><figcaption>Scouts</figcaption></figure>
+        <figure><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Lg9ebrnufoH3qHxZIjTlGBLLgze" alt="Caminantes"><figcaption>Caminantes</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="band band-blue cta">
+      <h2>¿Listo para la próxima aventura?</h2>
+      <a class="btn-y" href="#unete">Quiero inscribirme</a>
+    </div>
+  </section>
+
+  <!-- ============ 2 · NOSOTROS ============ -->
+  <section class="view" id="view-nosotros">
+    <div class="band band-blue">
+      <h2 class="h-yellow">Nosotros</h2>
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QIP9bwnZKoEMCfx2Y6BlDhVYg2e" alt="Campamento del Grupo Scout Comas 83" style="width:100%;height:180px;object-fit:cover;border:3px solid #fff;border-radius:10px;">
+    </div>
+    <div class="band band-sky">
+      <p>El <b>Grupo Scout Comas 83</b> nació para ofrecer a los niños, niñas y jóvenes de Comas un espacio donde crecer al aire libre, con amigos y con valores. Somos familias, jóvenes y líderes voluntarios que compartimos el lema <b>“Siempre listos para servir”</b>.</p>
+      <div class="grid2" style="margin-top:14px;">
+        <div class="info-card"><h3>Misión</h3><p style="font-size:12px;margin:0;">Formar jóvenes íntegros mediante el método Scout: vida al aire libre, servicio comunitario y trabajo en equipo.</p></div>
+        <div class="info-card"><h3>Visión</h3><p style="font-size:12px;margin:0;">Ser un grupo referente en Comas por su alegría, compromiso y aporte a la comunidad.</p></div>
+      </div>
+      <div class="info-card" style="margin-top:12px;">
+        <h3>Nuestros valores</h3>
+        <ul>
+          <li>Honestidad y respeto en todo momento.</li>
+          <li>Servicio desinteresado a los demás.</li>
+          <li>Lealtad a la patrulla y al grupo.</li>
+          <li>Cuidado de la naturaleza y del barrio.</li>
+          <li>Esfuerzo, puntualidad y optimismo.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="band band-blue">
+      <h2 class="h-yellow">Promesa Scout</h2>
+      <p style="color:#fff;text-align:center;font-style:italic;">“Por mi honor, prometo hacer cuanto de mí dependa para cumplir mis deberes con Dios y con mi patria, ayudar al prójimo en toda ocasión y obedecer la Ley Scout.”</p>
+      <div class="chip-row" style="margin-top:14px;">
+        <span class="chip">5 ramas</span><span class="chip">Familias activas</span><span class="chip">4 campamentos al año</span><span class="chip">100% voluntario</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3 · ACTIVIDADES ============ -->
+  <section class="view" id="view-actividades">
+    <div class="band band-blue">
+      <h2 class="h-yellow">Actividades</h2>
+    </div>
+    <div class="band band-sky">
+      <div class="grid2">
+        <div class="card"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QIP9bwnZKoEMCfx2Y6BlDhVYg2e" alt="Campamento"><div class="body"><h3>Campamentos y fogatas</h3><p>Dormimos bajo el cielo, aprendemos a armar carpa y preparamos la fogata de la amistad.</p></div></div>
+        <div class="card"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FpDUbAxXSo3ytlxO6HDlK2d4gXd" alt="Juegos de patrulla"><div class="body"><h3>Juegos de patrulla</h3><p>Competencias, rastros y juegos al aire libre que unen al equipo.</p></div></div>
+        <div class="card"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LijSbTNk5o8k5GxKY7rl4Zz9goU" alt="Destrezas en el bosque"><div class="body"><h3>Destrezas scout</h3><p>Nudos, orientación, primera auxilios y señalización en el campo.</p></div></div>
+        <div class="card"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VCKXb7WXVoaH2expgUeljKDagWe" alt="Ceremonias"><div class="body"><h3>Ceremonias y promesas</h3><p>Formación, honores a la bandera y ceremonias de progresión.</p></div></div>
+        <div class="card"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CFT2bDTdxoP85xxgczJl48mwgWh" alt="Desfiles y marchas"><div class="body"><h3>Marchas y desfiles</h3><p>Recorridos con mochila y participación en actos cívicos de Comas.</p></div></div>
+        <div class="card"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/J4tEbLXQioq0cuxpyt3lFgyLgob" alt="Servicio comunitario"><div class="body"><h3>Servicio comunitario</h3><p>Limpieza de parques, campaña de ayuda y trabajo por el barrio.</p></div></div>
+      </div>
+    </div>
+    <div class="band band-blue">
+      <h2 class="h-yellow">Calendario del año</h2>
+      <div class="info-card">
+        <ul>
+          <li><b>Marzo:</b> Año nuevo scout y bienvenida de nuevos integrantes.</li>
+          <li><b>Abril:</b> Campamento de otoño en familia.</li>
+          <li><b>Junio:</b> Campaña ambiental y Día de la Tierra.</li>
+          <li><b>Agosto:</b> Marcha de verano y campamento de invierno.</li>
+          <li><b>Octubre:</b> Ceremonia de promesas y entrega de progresiones.</li>
+          <li><b>Diciembre:</b> Campamento de cierre y fiesta de hermandad.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4 · RAMAS ============ -->
+  <section class="view" id="view-ramas">
+    <div class="band band-blue">
+      <h2 class="h-yellow">Ramas por edad</h2>
+      <p style="color:#fff;text-align:center;font-size:13px;margin:0;">Cada edad tiene su sección, sus juegos y su pañoleta.</p>
+    </div>
+    <div class="band band-sky">
+      <div class="grid2">
+        <div class="card"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FpDUbAxXSo3ytlxO6HDlK2d4gXd" alt="Castores"><div class="body"><h3>Castores · 5 a 7 años</h3><p>Cuentos, canciones y la primera experiencia en grupo al aire libre.</p></div></div>
+        <div class="card"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/A5cAbQHXlovKgjxmKyglcaTsgCd" alt="Lobatos"><div class="body"><h3>Lobatos · 8 a 10 años</h3><p>La Manada vive “El Libro de la Selva”: juegos, Akela y trazos de progreso.</p></div></div>
+        <div class="card"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WTJnbbQIRoNKtax2n9vlfkX4g1c" alt="Scouts Unidad"><div class="body"><h3>Scouts · 11 a 13 años</h3><p>Patrullas, campismo, nudos y retos de destreza en la Unidad.</p></div></div>
+        <div class="card"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CFT2bDTdxoP85xxgczJl48mwgWh" alt="Caminantes"><div class="body"><h3>Caminantes · 14 a 16 años</h3><p>Rutas, proyectos de servicio y liderazgo juvenil en la comunidad.</p></div></div>
+      </div>
+      <div class="card" style="margin-top:12px;">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VPwCbRhIjoFD0qxQX68lVYhqgKg" alt="Rovers" style="height:150px;">
+        <div class="body"><h3>Rovers · 17 a 20 años</h3><p>El camino de servicio: proyectos solidarios, apoyo a las ramas menores y preparación como líderes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5 · GALERÍA ============ -->
+  <section class="view" id="view-galeria">
+    <div class="band band-blue">
+      <h2 class="h-yellow">Galería de fotos</h2>
+      <p style="color:#fff;text-align:center;font-size:12px;margin:0;">Toca cada foto para verla en grande.</p>
+    </div>
+    <div class="band band-sky">
+      <div class="gallery">
+        <figure data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DP9WbzCMNowVSXx3N1IlUhXlg9f"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DP9WbzCMNowVSXx3N1IlUhXlg9f" alt="Grupo completo"><figcaption>Grupo en campaña</figcaption></figure>
+        <figure data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DGiebdQLOoeskPxMksflrPxMgkb"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DGiebdQLOoeskPxMksflrPxMgkb" alt="Reunión semanal"><figcaption>Reunión semanal</figcaption></figure>
+        <figure data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/A5cAbQHXlovKgjxmKyglcaTsgCd"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/A5cAbQHXlovKgjxmKyglcaTsgCd" alt="Manada de lobatos"><figcaption>Manada de Lobatos</figcaption></figure>
+        <figure data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FpDUbAxXSo3ytlxO6HDlK2d4gXd"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FpDUbAxXSo3ytlxO6HDlK2d4gXd" alt="Juegos en el campo"><figcaption>Juegos de patrulla</figcaption></figure>
+        <figure data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LijSbTNk5o8k5GxKY7rl4Zz9goU"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LijSbTNk5o8k5GxKY7rl4Zz9goU" alt="Juegos en el bosque"><figcaption>Destrezas en el bosque</figcaption></figure>
+        <figure data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QIP9bwnZKoEMCfx2Y6BlDhVYg2e"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QIP9bwnZKoEMCfx2Y6BlDhVYg2e" alt="Fogata con familias"><figcaption>Fogata con familias</figcaption></figure>
+        <figure data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JU98bCiq0o9lC9xWgXPlKO81gBh"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JU98bCiq0o9lC9xWgXPlKO81gBh" alt="Malvaviscos en la fogata"><figcaption>Alrededor de la fogata</figcaption></figure>
+        <figure data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VCKXb7WXVoaH2expgUeljKDagWe"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VCKXb7WXVoaH2expgUeljKDagWe" alt="Ceremonia de formación"><figcaption>Ceremonia scout</figcaption></figure>
+        <figure data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CFT2bDTdxoP85xxgczJl48mwgWh"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CFT2bDTdxoP85xxgczJl48mwgWh" alt="Marcha con bandera"><figcaption>Marcha y bandera</figcaption></figure>
+        <figure data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/J4tEbLXQioq0cuxpyt3lFgyLgob"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/J4tEbLXQioq0cuxpyt3lFgyLgob" alt="Servicio comunitario"><figcaption>Servicio comunitario</figcaption></figure>
+        <figure data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WTJnbbQIRoNKtax2n9vlfkX4g1c"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WTJnbbQIRoNKtax2n9vlfkX4g1c" alt="Rama 1"><figcaption>Rama Scout</figcaption></figure>
+        <figure data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VPwCbRhIjoFD0qxQX68lVYhqgKg"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VPwCbRhIjoFD0qxQX68lVYhqgKg" alt="Rama Rover"><figcaption>Comunidad Rover</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6 · ÚNETE ============ -->
+  <section class="view" id="view-unete">
+    <div class="band band-blue">
+      <div class="unete-head">
+        <div>
+          <h2 class="h-yellow">Únete a Comas 83</h2>
+          <p>Ven a vivir la aventura scout con nosotros: amigos, campamentos y servicio.</p>
+        </div>
+        <img src="grupo-scout-comas-83-editable/foto-grupo.jpg" alt="Grupo Scout Comas 83 reunido con su bandera en campamento" class="zoomable">
+      </div>
+      <div class="video-card" style="margin-top:16px;">
+        <iframe src="https://www.youtube.com/embed/56DmaJSf3pc?si=nr0d3yXrX9YuNgiO" title="Video del Grupo Scout Comas 83" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div class="band band-sky">
+      <div class="steps">
+        <div class="step"><b class="num">1</b><div><h4>Escríbenos</h4><p>Completa el formulario o escríbenos por WhatsApp con el nombre y la edad del niño, niña o joven.</p></div></div>
+        <div class="step"><b class="num">2</b><div><h4>Ven a una reunión de prueba</h4><p>Te esperamos los sábados para conocer el grupo, jugar y recibir el tour de las ramas.</p></div></div>
+        <div class="step"><b class="num">3</b><div><h4>Inscripción oficial</h4><p>Ficha de inscripción, autorización de padres, ficha médica y cuota del primer mes.</p></div></div>
+      </div>
+      <div class="info-card">
+        <h3>Requisitos</h3>
+        <ul>
+          <p style="margin:0 0 6px;font-size:12px;">Edades: de 5 a 20 años, según la rama.</p>
+          <li>Autorización firmada por padres o apoderados.</li>
+          <li>Ficha de salud y datos de contacto de emergencia.</li>
+          <li>Cuota mensual referencial de S/. 25 (apoya materiales y campamentos).</li>
+          <li>Asistencia puntual a las reuniones de los sábados.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="band band-blue">
+      <h2 class="h-yellow">Solicitud de inscripción</h2>
+      <form class="js-form">
+        <div class="row"><label>Nombre del joven</label><input name="nombre" required placeholder="Ej. María Flores"></div>
+        <div class="row"><label>Edad</label><input name="edad" type="number" min="5" max="20" required placeholder="Edad en años"></div>
+        <div class="row"><label>Rama de interés</label>
+          <select name="rama" required>
+            <option value="">Selecciona una rama</option>
+            <option>Castores (5–7)</option><option>Lobatos (8–10)</option>
+            <option>Scouts (11–13)</option><option>Caminantes (14–16)</option>
+            <option>Rovers (17–20)</option>
+          </select>
+        </div>
+        <div class="row"><label>WhatsApp o correo</label><input name="contacto" required placeholder="+51 960 958 997 / correo@ejemplo.com"></div>
+		  <a href="https://wa.me" target="_blank">Escríbeme por WhatsApp</a>
+
+
+        <div class="row"><label>Mensaje</label><textarea name="mensaje" placeholder="Cuéntanos un poco de ti o de tu hijo/a"></textarea></div>
+        <button class="btn-y" type="submit">Enviar solicitud</button>
+        <div class="ok-msg">✅ ¡Solicitud enviada! Un líder del Grupo Scout Comas 83 te contactará pronto. También puedes escribirnos por WhatsApp.</div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ 7 · CONTACTO ============ -->
+  <section class="view" id="view-contacto">
+    <div class="band band-blue">
+      <h2 class="h-yellow">Contacto</h2>
+    </div>
+    <div class="band band-sky">
+      <div class="data-list">
+        <div class="data-item"><div class="ic">📞</div><div><b>Teléfono / WhatsApp</b><span><a href="tel:+51 960 958 997">Llamar ahora</a></span></div></div>
+		  <a href="https://wa.me" 
+   target="_blank" 
+   style="display: inline-block; background-color: #25D366; color: white; padding: 14px 24px; text-decoration: none; border-radius: 8px; font-family: Arial, sans-serif; font-weight: bold; font-size: 16px;">
+   Escríbeme por WhatsApp
+</a>
+
+        <div class="data-item"><div class="ic">✉️</div><div><b>Correo electrónico</b><span>scoutcomas83@gmail.com</span></div></div>
+        <div class="data-item"><div class="ic">👍</div><div><b>Facebook</b><span>Grupo Scout Comas 83</span></div></div>
+        <div class="data-item"><div class="ic">📸</div><div><b>Instagram</b><span>@scoutcomas83</span></div></div>
+        <div class="data-item"><div class="ic">🕒</div><div><b>Reuniones</b><span>Sábados de 10:00 a 12:30 h · Comas, Lima Norte</span></div></div>
+      </div>
+    </div>
+    <div class="band band-blue">
+      <h2 class="h-yellow">Escríbenos directamente</h2>
+      <form class="js-form">
+        <div class="row"><label>Tu nombre</label><input name="nombre" required></div>
+        <div class="row"><label>Correo o WhatsApp</label><input name="contacto" required></div>
+        <div class="row"><label>Asunto</label><input name="asunto" required placeholder="Inscripción, duda, apoyo de líder…"></div>
+        <div class="row"><label>Mensaje</label><textarea name="mensaje" required></textarea></div>
+        <button class="btn-y" type="submit">Enviar mensaje</button>
+        <div class="ok-msg">✅ ¡Mensaje enviado! Gracias por escribir al Grupo Scout Comas 83.</div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ 8 · UBÍCANOS ============ -->
+  <section class="view" id="view-ubicanos">
+    <div class="band band-blue">
+      <h2 class="h-yellow">Ubícanos en Comas</h2>
+    </div>
+    <div class="band band-sky">
+      <div class="mapbox">
+        <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="220" fill="#cfe9b8"/>
+          <path d="M0 70 H400 M0 150 H400 M90 0 V220 M250 0 V220" stroke="#ffffff" stroke-width="14"/>
+          <path d="M0 70 H400 M0 150 H400 M90 0 V220 M250 0 V220" stroke="#9bbf86" stroke-width="2"/>
+          <rect x="120" y="90" width="100" height="46" fill="#b9d89f"/>
+          <text x="170" y="118" font-size="11" fill="#3c6b2f" text-anchor="middle">Parque Central</text>
+          <path d="M300 20 q30 40 0 80" stroke="#7aa7c7" stroke-width="10" fill="none" opacity=".6"/>
+          <g transform="translate(170,112)">
+            <path d="M0 0 C-14 -18 -24 -28 -24 -40 a24 24 0 1 1 48 0 C24 -28 14 -18 0 0 Z" fill="#E23B3B" stroke="#fff" stroke-width="3"/>
+            <circle cy="-40" r="9" fill="#fff"/>
+          </g>
+          <text x="170" y="185" font-size="12" font-weight="bold" fill="#1B2452" text-anchor="middle">Punto de reunión · Comas</text>
+        </svg>
+      </div>
+      <div class="ref-list" style="margin-top:12px;">
+        <b>Dirección referencial</b>
+        <ul>
+          <li>Parque central del sector, distrito de Comas, Lima Norte — Perú.</li>
+          <li>Punto de referencia: plaza y losa deportiva cercana al salón comunal.</li>
+          <li>Reuniones: sábados 04:00 – 06:30 h (en campamentos se confirma por WhatsApp).</li>
+        </ul>
+      </div>
+      <div class="ref-list" style="margin-top:12px;">
+        <b>Cómo llegar</b>
+        <ul>
+          <li>Buses y combis que suben por Av. Túpac Amaru y Av. Universitaria hacia Comas.</li>
+          <li>Bajar en el paradero cercano al parque central del sector.</li>
+          <li>Líneas del Metropolitano y corredores complementarios con conexión norte hacia Comas.</li>
+        </ul>
+      </div>
+      <div class="map-frame">
+        <div class="map-fallback">
+          <b>📍 Mapa interactivo de Comas</b>
+          <span>Se carga con conexión a internet mediante OpenStreetMap.<br>Grupo Scout Comas 83 — parque central del sector, Comas.</span>
+        </div>
+        <iframe title="Mapa de Comas, Lima" src="https://www.openstreetmap.org/export/embed.html?bbox=-77.0750%2C-11.9650%2C-77.0200%2C-11.9150&amp;layer=mapnik&amp;marker=-11.9400%2C-77.0475" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="f-brand">@SCOUT COMAS 83</div>
+    <small>Grupo Scout Comas 83 · Comas, Lima Norte · Perú<br>Siempre listos para servir · Ley Scout y hermandad</small>
+  </footer>
+</div>
+
+<!-- Modal imagen / video -->
+<div class="modal" id="modal">
+  <div class="box">
+    <img id="modal-img" src="" alt="Imagen ampliada">
+    <div class="cap" id="modal-cap"></div>
+    <button class="btn-y close" id="modal-close">Cerrar</button>
+  </div>
+</div>
+
+<script>
+  // Router por hash (8 vistas)
+  function show(id){
+    if(!document.getElementById('view-'+id)) id='inicio';
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    document.getElementById('view-'+id).classList.add('active');
+    document.querySelectorAll('.navlink').forEach(a=>a.classList.toggle('active',a.dataset.view===id));
+    window.scrollTo(0,0);
+  }
+  function route(){ show((location.hash||'#inicio').slice(1)); }
+  window.addEventListener('hashchange',route);
+  route();
+
+  // Modal (galería y video)
+  const modal=document.getElementById('modal');
+  const mImg=document.getElementById('modal-img');
+  const mCap=document.getElementById('modal-cap');
+  function openModal(src,cap){ mImg.src=src; mCap.textContent=cap||''; modal.classList.add('open'); }
+  function closeModal(){ modal.classList.remove('open'); mImg.src=''; }
+  document.getElementById('modal-close').addEventListener('click',closeModal);
+  modal.addEventListener('click',e=>{ if(e.target===modal) closeModal(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+  document.querySelectorAll('.gallery figure').forEach(f=>{
+    f.addEventListener('click',()=>openModal(f.dataset.full, f.querySelector('figcaption').textContent));
+  });
+  document.querySelectorAll('[data-modal]').forEach(p=>{
+    p.addEventListener('click',()=>openModal(p.dataset.modal,p.dataset.cap));
+  });
+
+  document.querySelectorAll('.zoomable').forEach(i=>i.addEventListener('click',()=>openModal(i.src,i.alt)));
+
+  // Formularios con validación y mensaje de éxito
+  document.querySelectorAll('.js-form').forEach(form=>{
+    form.addEventListener('submit',e=>{
+      e.preventDefault();
+      let ok=true;
+      form.querySelectorAll('[required]').forEach(i=>{ if(!i.value.trim()){ ok=false; i.style.borderColor='#c0392b'; } else { i.style.borderColor=''; } });
+      if(!ok){ alert('Completa los campos obligatorios.'); return; }
+      form.querySelector('.ok-msg').style.display='block';
+      form.reset();
+    });
+  });
+</script>
+</body>
+</html>
